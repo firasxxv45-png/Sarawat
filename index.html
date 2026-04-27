@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة سراة | القمة أقرب مما تتخيل</title>
+  <meta name="description" content="منصة سراة - تحضير ذكي لاختبارات ثانوية السروات.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Palette */
+      --bg-dark: oklch(15% 0.05 260);
+      --bg-surface: oklch(22% 0.04 260);
+      --bg-surface-hover: oklch(26% 0.05 260);
+      --accent-cyan: oklch(80% 0.15 220);
+      --accent-cyan-hover: oklch(85% 0.15 220);
+      --accent-orange: oklch(75% 0.18 45);
+      --text-main: oklch(98% 0.01 260);
+      --text-muted: oklch(80% 0.02 260);
+      
+      /* Typography clamp() */
+      --step--1: clamp(0.875rem, 0.83rem + 0.22vw, 1rem);
+      --step-0: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --step-1: clamp(1.25rem, 1.16rem + 0.43vw, 1.5rem);
+      --step-2: clamp(1.56rem, 1.41rem + 0.76vw, 2rem);
+      --step-3: clamp(1.95rem, 1.71rem + 1.2vw, 2.66rem);
+      --step-4: clamp(2.44rem, 2.05rem + 1.95vw, 3.55rem);
+      --step-5: clamp(3.05rem, 2.45rem + 3.01vw, 4.75rem);
+      
+      /* Spacing */
+      --space-2xs: clamp(0.5rem, 0.46rem + 0.17vw, 0.625rem);
+      --space-xs: clamp(0.75rem, 0.68rem + 0.33vw, 1rem);
+      --space-s: clamp(1rem, 0.89rem + 0.54vw, 1.31rem);
+      --space-m: clamp(1.5rem, 1.34rem + 0.82vw, 1.94rem);
+      --space-l: clamp(2rem, 1.78rem + 1.09vw, 2.62rem);
+      --space-xl: clamp(3rem, 2.67rem + 1.63vw, 3.93rem);
+      --space-2xl: clamp(4rem, 3.57rem + 2.17vw, 5.25rem);
+      --space-3xl: clamp(6rem, 5.35rem + 3.26vw, 7.875rem);
+      
+      /* Easing */
+      --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Alexandria', sans-serif;
+      line-height: 1.6;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Typography Base */
+    h1, h2, h3, h4 {
+      font-weight: 900;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      max-width: 65ch;
+      font-weight: 300;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout Primitives */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-m);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-cyan);
+      color: var(--bg-dark);
+      font-weight: 700;
+      font-size: var(--step-0);
+      padding: var(--space-s) var(--space-l);
+      border-radius: 100px;
+      transition: background-color 0.4s var(--ease-out-quint), transform 0.4s var(--ease-out-quint);
+      border: none;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-cyan-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 2px solid var(--bg-surface);
+    }
+    
+    .btn-secondary:hover {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    /* Header */
+    header {
+      padding: var(--space-m) 0;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-primary {
+      font-size: var(--step-2);
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .logo-secondary {
+      font-size: var(--step--1);
+      font-weight: 300;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: var(--space-3xl) 0 var(--space-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2xl);
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .hero-content h1 {
+      font-size: var(--step-5);
+      margin-bottom: var(--space-m);
+      color: var(--text-main);
+    }
+
+    .hero-content p {
+      font-size: var(--step-1);
+      color: var(--text-muted);
+      margin-bottom: var(--space-l);
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      max-width: 500px;
+    }
+
+    /* Abstract SVG Animation classes */
+    .spin-slow {
+      transform-origin: center;
+      animation: spin 20s linear infinite;
+    }
+    .pulse-slow {
+      animation: pulse 4s ease-in-out infinite alternate;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes pulse { 100% { opacity: 0.6; transform: scale(0.95); } }
+
+    /* Features Section */
+    .features {
+      padding: var(--space-2xl) 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .section-header h2 {
+      font-size: var(--step-4);
+      margin-bottom: var(--space-s);
+    }
+
+    /* Asymmetric Grid for Features */
+    .features-grid {
+      display: grid;
+      gap: var(--space-m);
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 800px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .feature-card:first-child {
+        grid-column: span 2;
+      }
+    }
+
+    .feature-card {
+      background-color: var(--bg-surface);
+      padding: var(--space-xl);
+      border-radius: 24px;
+      transition: background-color 0.4s var(--ease-out-quint);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+    }
+
+    .feature-card:hover {
+      background-color: var(--bg-surface-hover);
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-dark);
+      border-radius: 16px;
+      color: var(--accent-orange);
+    }
+    
+    .feature-icon.cyan { color: var(--accent-cyan); }
+
+    .feature-card h3 {
+      font-size: var(--step-2);
+    }
+    
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: var(--step-0);
+      margin-top: auto;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: var(--space-3xl) 0;
+    }
+
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-l);
+      align-items: start;
+    }
+
+    .step-number {
+      font-size: var(--step-5);
+      font-weight: 900;
+      color: var(--bg-dark);
+      -webkit-text-stroke: 2px var(--accent-cyan);
+      line-height: 0.8;
+      opacity: 0.5;
+    }
+
+    .step-content h3 {
+      font-size: var(--step-2);
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-content p {
+      color: var(--text-muted);
+      font-size: var(--step-0);
+    }
+
+    /* Motivational Block */
+    .motivation {
+      padding: var(--space-3xl) 0;
+      background-color: var(--accent-orange);
+      color: var(--bg-dark);
+      text-align: center;
+    }
+
+    .motivation h2 {
+      font-size: var(--step-5);
+      max-width: 15ch;
+      margin: 0 auto;
+      color: var(--bg-dark);
+    }
+
+    /* Final CTA */
+    .cta {
+      padding: var(--space-3xl) 0;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: var(--step-4);
+      margin-bottom: var(--space-m);
+    }
+
+    .cta .btn {
+      font-size: var(--step-1);
+      padding: var(--space-m) var(--space-2xl);
+    }
+
+    /* Footer */
+    footer {
+      padding: var(--space-l) 0;
+      border-top: 1px solid var(--bg-surface);
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+      align-items: center;
+    }
+
+    @media (min-width: 600px) {
+      .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    /* JS Animation Classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s var(--ease-out-quint), transform 1s var(--ease-out-quint);
+    }
+    
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Delay utilities */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    /* Background Decorations */
+    .decor-bg {
+      position: absolute;
+      z-index: -1;
+      color: var(--bg-surface-hover);
+      pointer-events: none;
+      user-select: none;
+    }
+    
+    .decor-num {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      opacity: 0.15;
+      line-height: 1;
+    }
+
+    .decor-shape {
+      opacity: 0.15;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-nav reveal active">
+      <div class="logo-group">
+        <span class="logo-primary">سراة</span>
+        <span class="logo-secondary">ثانوية السروات</span>
+      </div>
+      <a href="#cta" class="btn btn-secondary">ابدأ الآن</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1 class="reveal delay-1">القمة أقرب مما تتخيل.</h1>
+        <p class="reveal delay-2">منصة ذكية مصممة خصيصاً لطلاب ثانوية السروات. اختصر وقتك، ارفع درجاتك، وخليك جاهز للاختبارات بدون حوسة.</p>
+        <div class="reveal delay-3">
+          <a href="#cta" class="btn">ابدأ مذاكرتك</a>
+        </div>
+      </div>
+      
+      <!-- Abstract Tech Visual SVG -->
+      <div class="hero-visual reveal delay-2">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Glowing radial gradient for the background glow -->
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--accent-orange)" stop-opacity="0.1" />
+              <stop offset="50%" stop-color="var(--accent-orange)" stop-opacity="0.05" />
+              <stop offset="100%" stop-color="var(--accent-orange)" stop-opacity="0" />
+            </radialGradient>
+            
+            <!-- Dark inner shadow for the main circle -->
+            <radialGradient id="inner-dark" cx="50%" cy="50%" r="50%">
+              <stop offset="60%" stop-color="var(--bg-dark)" />
+              <stop offset="100%" stop-color="var(--bg-surface)" />
+            </radialGradient>
+            
+            <!-- Drop shadow for the central circle -->
+            <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="15" stdDeviation="20" flood-color="#000" flood-opacity="0.8"/>
+            </filter>
+            
+            <filter id="dot-glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Outer glow -->
+          <circle cx="200" cy="200" r="180" fill="url(#glow)" />
+          
+          <!-- Thin concentric rings -->
+          <circle cx="200" cy="200" r="160" fill="none" stroke="var(--bg-surface-hover)" stroke-width="1" opacity="0.3" />
+          <circle cx="200" cy="200" r="130" fill="none" stroke="var(--accent-orange)" stroke-width="1" opacity="0.2" />
+          <circle cx="200" cy="200" r="100" fill="none" stroke="var(--bg-surface-hover)" stroke-width="1" opacity="0.5" />
+
+          <!-- Rotating dots on the rings -->
+          <g class="spin-slow">
+            <circle cx="200" cy="40" r="4" fill="var(--accent-orange)" filter="url(#dot-glow)" />
+            <circle cx="70" cy="200" r="3" fill="var(--accent-orange)" filter="url(#dot-glow)" />
+          </g>
+          
+          <g class="spin-slow" style="animation-duration: 25s; animation-direction: reverse;">
+            <circle cx="330" cy="200" r="3" fill="var(--accent-orange)" filter="url(#dot-glow)" />
+            <circle cx="200" cy="300" r="2" fill="var(--accent-orange)" filter="url(#dot-glow)" />
+          </g>
+
+          <!-- Central dark circle -->
+          <circle cx="200" cy="200" r="85" fill="url(#inner-dark)" filter="url(#drop-shadow)" stroke="var(--bg-surface-hover)" stroke-width="1" />
+          
+          <!-- ١٠٠٪ Text -->
+          <text x="200" y="215" font-family="'Alexandria', sans-serif" font-weight="900" font-size="48" fill="var(--text-main)" text-anchor="middle" letter-spacing="-2">١٠٠٪</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" style="position: relative; z-index: 1;">
+    <div class="decor-bg decor-num" style="top: 15%; left: 10%;">٨</div>
+    <div class="decor-bg decor-num" style="bottom: 20%; right: 5%;">٣</div>
+    <div class="decor-bg decor-shape" style="top: 5%; right: 15%;">
+      <svg width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+        <circle cx="50" cy="50" r="20" stroke-dasharray="4 6" />
+      </svg>
+    </div>
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>ليش سراة؟</h2>
+        <p>المنهج مصمم عشان تفهمه، مو بس تحفظه.</p>
+      </div>
+      
+      <div class="features-grid">
+        <!-- Card 1: Wide -->
+        <div class="feature-card reveal delay-1">
+          <div class="feature-icon cyan">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>اختبارات تفاعلية بالذكاء الاصطناعي</h3>
+          <p>أسئلة تتكيف مع مستواك. المنصة تعرف نقاط ضعفك وتركز عليها عشان ما تضيع وقتك في مراجعة اللي فاهمه أصلاً.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="feature-card reveal delay-2">
+          <div class="feature-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>تتبع دقيق لتقدمك</h3>
+          <p>شوف مستواك يرتفع يوم بعد يوم مع إحصائيات بصرية بسيطة وواضحة.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="feature-card reveal delay-3">
+          <div class="feature-icon cyan">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </div>
+          <h3>مواد منهجية منظمة</h3>
+          <p>كل اللي تحتاجه لمنهج ثانوية السروات موجود هنا. ملخصات، شروحات، وتجميعات.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works" style="position: relative; z-index: 1;">
+    <div class="decor-bg decor-num" style="bottom: 15%; right: 20%;">١</div>
+    <div class="decor-bg decor-num" style="top: 25%; left: 10%;">٥</div>
+    <div class="decor-bg decor-shape" style="bottom: 30%; left: 20%;">
+      <svg width="40" height="40" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+        <rect x="30" y="30" width="40" height="40" transform="rotate(45 50 50)" />
+      </svg>
+    </div>
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>كيف تشتغل؟</h2>
+      </div>
+      
+      <div class="steps-container">
+        <div class="step-item reveal delay-1">
+          <div class="step-number">١</div>
+          <div class="step-content">
+            <h3>سجل وادخل عالمك</h3>
+            <p>حسابك جاهز خلال ثواني. حدد مسارك الدراسي وموادك.</p>
+          </div>
+        </div>
+
+        <div class="step-item reveal delay-2">
+          <div class="step-number">٢</div>
+          <div class="step-content">
+            <h3>اختبر مستواك المبدئي</h3>
+            <p>اختبار قصير وسريع عشان الذكاء الاصطناعي يفهم مستواك ويصمم خطتك.</p>
+          </div>
+        </div>
+
+        <div class="step-item reveal delay-3">
+          <div class="step-number">٣</div>
+          <div class="step-content">
+            <h3>ابدأ رحلة التفوق</h3>
+            <p>تدرب، راجع، وشوف أرقامك تتصاعد. الاختبار النهائي بيكون أسهل مما تتوقع.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Motivational Block -->
+  <section class="motivation reveal">
+    <div class="container">
+      <h2>٨٠٪ من طلابنا يرفعون معدلاتهم في أول شهر.</h2>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section id="cta" class="cta" style="position: relative; z-index: 1;">
+    <div class="decor-bg decor-num" style="top: 20%; left: 15%;">٧</div>
+    <div class="container reveal">
+      <h2>لا تضيع وقتك بالطرق القديمة.</h2>
+      <a href="#" class="btn">سجل الآن وابدأ</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content reveal">
+      <div class="logo-primary">سراة</div>
+      <div>© ٢٠٢٦ منصة سراة - ثانوية السروات. جميع الحقوق محفوظة.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for smooth entrance animations
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal').forEach(element => {
+        observer.observe(element);
+      });
+    });
+  </script>
+</body>
+</html>
